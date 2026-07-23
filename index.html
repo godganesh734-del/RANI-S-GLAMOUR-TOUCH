@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Rani's Glamour Touch · Chandannagar</title>
+  <!-- Google Fonts: Playfair Display & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #0E0D12;
+      color: #f0ece6;
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    /* Glassmorphism + rose-gold / glamour pink glows */
+    .glass {
+      background: rgba(14, 13, 18, 0.75);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(226, 167, 111, 0.2);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+    }
+    .neon-border {
+      border: 1px solid rgba(226, 167, 111, 0.15);
+      box-shadow: 0 0 18px rgba(226, 167, 111, 0.05);
+      transition: all 0.4s ease;
+    }
+    .neon-border:hover {
+      border-color: #E91E63;
+      box-shadow: 0 0 50px rgba(233, 30, 99, 0.2);
+      transform: scale(1.02);
+    }
+    .text-rosegold {
+      color: #E2A76F;
+    }
+    .text-pink {
+      color: #E91E63;
+    }
+    .bg-rosegold {
+      background: #E2A76F;
+      color: #0E0D12;
+    }
+    .btn-rosegold {
+      background: #E2A76F;
+      color: #0E0D12;
+      border: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: 0.3s;
+      box-shadow: 0 0 25px rgba(226, 167, 111, 0.2);
+    }
+    .btn-rosegold:hover {
+      background: #d4955a;
+      transform: scale(1.02);
+      box-shadow: 0 0 40px rgba(226, 167, 111, 0.4);
+    }
+    .btn-pink {
+      background: #E91E63;
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: 0.3s;
+    }
+    .btn-pink:hover {
+      background: #c2185b;
+      transform: scale(1.02);
+      box-shadow: 0 0 40px rgba(233, 30, 99, 0.3);
+    }
+    .btn-outline-rose {
+      background: transparent;
+      color: #E2A76F;
+      border: 2px solid #E2A76F;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: 0.3s;
+    }
+    .btn-outline-rose:hover {
+      background: #E2A76F;
+      color: #0E0D12;
+      transform: scale(1.02);
+    }
+
+    /* Floating WhatsApp pulse */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      background: #25d366;
+      color: white;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+      animation: pulse-wa 2s infinite;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      background: #20b85f;
+    }
+    @keyframes pulse-wa {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+      70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* navbar */
+    .navbar-salon {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 28px;
+      background: rgba(14, 13, 18, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 167, 111, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #E2A76F, #E91E63);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.3px;
+    }
+    .nav-links a {
+      color: #ddd;
+      text-decoration: none;
+      transition: 0.3s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      color: #E2A76F;
+      border-bottom-color: #E91E63;
+    }
+    .btn-book {
+      background: #E2A76F;
+      color: #0E0D12;
+      padding: 8px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      animation: glow-pulse 2.5s infinite;
+      box-shadow: 0 0 15px rgba(226, 167, 111, 0.3);
+      letter-spacing: 0.5px;
+    }
+    @keyframes glow-pulse {
+      0% { box-shadow: 0 0 8px #E2A76F; }
+      50% { box-shadow: 0 0 32px #E91E63; }
+      100% { box-shadow: 0 0 8px #E2A76F; }
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 92vh;
+      background: linear-gradient(145deg, rgba(0,0,0,0.88) 0%, rgba(14,13,18,0.6) 100%), url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1400&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 40px 28px;
+      position: relative;
+    }
+    .hero-content {
+      max-width: 840px;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(8px);
+      padding: 48px 52px;
+      border-radius: 32px;
+      border-left: 6px solid #E2A76F;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 7.5vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+    }
+    .hero .sub {
+      font-size: 1.15rem;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      color: #e8e0d8;
+    }
+    .rating-badge {
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      display: inline-block;
+      padding: 8px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      border: 1px solid #E2A76F;
+      margin: 18px 0;
+    }
+    .rating-badge i {
+      color: #E2A76F;
+      margin-right: 4px;
+    }
+    .badge-midnight {
+      background: rgba(226, 167, 111, 0.06);
+      backdrop-filter: blur(4px);
+      display: inline-block;
+      padding: 6px 22px;
+      border-radius: 60px;
+      border: 1px solid #E2A76F;
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin-right: 10px;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .hero-buttons a {
+      padding: 14px 40px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* sections */
+    section {
+      padding: 80px 28px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      margin-bottom: 30px;
+      border-left: 6px solid #E2A76F;
+      padding-left: 20px;
+      letter-spacing: 0.5px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 28px;
+    }
+    .card-highlight {
+      background: rgba(20, 18, 24, 0.5);
+      backdrop-filter: blur(8px);
+      padding: 30px 20px;
+      border-radius: 28px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(226, 167, 111, 0.05);
+    }
+    .card-highlight:hover {
+      transform: translateY(-14px);
+      border-color: #E91E63;
+      box-shadow: 0 20px 50px rgba(233, 30, 99, 0.08);
+    }
+    .card-highlight i {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #E2A76F, #E91E63);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+    .card-highlight h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .card-highlight p {
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    /* Estimator */
+    .estimator-container {
+      background: rgba(14, 13, 18, 0.6);
+      backdrop-filter: blur(14px);
+      padding: 30px;
+      border-radius: 40px;
+      max-width: 600px;
+      margin: 0 auto;
+      border: 1px solid rgba(226, 167, 111, 0.1);
+    }
+    .estimator-container select {
+      width: 100%;
+      padding: 16px 20px;
+      margin: 10px 0;
+      border-radius: 60px;
+      border: 1px solid #2a2428;
+      background: #141115;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .estimator-container .price-display {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #E2A76F;
+      margin: 12px 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: 0.4s;
+      border: 2px solid transparent;
+      aspect-ratio: 1/1;
+      background: #141115;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.6s;
+    }
+    .gallery-item:hover {
+      border-color: #E2A76F;
+      box-shadow: 0 0 40px rgba(226, 167, 111, 0.15);
+      transform: scale(1.02);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    .gallery-item .play-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      color: white;
+      backdrop-filter: blur(2px);
+      opacity: 0.5;
+      transition: 0.4s;
+      cursor: pointer;
+    }
+    .gallery-item .play-overlay:hover {
+      opacity: 1;
+      background: rgba(233, 30, 99, 0.06);
+    }
+
+    /* Video Modal */
+    .video-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.94);
+      backdrop-filter: blur(18px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-modal.active {
+      display: flex;
+    }
+    .video-modal iframe {
+      width: 80%;
+      max-width: 800px;
+      height: 450px;
+      border-radius: 28px;
+      border: 2px solid #E2A76F;
+    }
+    .close-modal {
+      position: absolute;
+      top: 30px; right: 40px;
+      font-size: 3rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .close-modal:hover { transform: rotate(90deg); }
+
+    /* pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+    .pricing-card {
+      background: rgba(16, 14, 20, 0.5);
+      backdrop-filter: blur(10px);
+      padding: 32px 22px;
+      border-radius: 32px;
+      border: 1px solid #2a2428;
+      text-align: center;
+      transition: 0.4s;
+    }
+    .pricing-card:hover { transform: translateY(-6px); }
+    .pricing-card.popular {
+      border: 2px solid #E2A76F;
+      box-shadow: 0 0 40px rgba(226, 167, 111, 0.1);
+      transform: scale(1.02);
+    }
+    .pricing-card .badge {
+      background: #E2A76F;
+      color: #0E0D12;
+      padding: 4px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      display: inline-block;
+      letter-spacing: 0.5px;
+    }
+
+    /* form */
+    .whatsapp-form {
+      max-width: 500px;
+      margin: 0 auto;
+      background: rgba(14, 13, 18, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 40px;
+    }
+    .whatsapp-form input, .whatsapp-form select {
+      width: 100%;
+      padding: 16px 20px;
+      margin: 8px 0;
+      border-radius: 60px;
+      border: 1px solid #2a2428;
+      background: #141115;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+    }
+    .whatsapp-form input::placeholder { color: #888; }
+    .map-container iframe {
+      width: 100%;
+      height: 380px;
+      border-radius: 32px;
+      border: 2px solid #E2A76F;
+    }
+
+    footer {
+      background: #0E0D12;
+      padding: 40px 28px 20px;
+      border-top: 1px solid #E2A76F;
+      text-align: center;
+    }
+    .footer-social a {
+      color: #ddd;
+      margin: 0 14px;
+      font-size: 1.6rem;
+      transition: 0.3s;
+    }
+    .footer-social a:hover { color: #E2A76F; }
+
+    @media (max-width: 700px) {
+      .navbar-salon { flex-direction: column; gap: 12px; align-items: center; padding: 12px 16px; }
+      .nav-links { justify-content: center; gap: 12px; font-size: 0.75rem; }
+      .hero-content { padding: 24px; }
+      .hero-buttons a { width: 100%; text-align: center; padding: 14px 20px; }
+      .whatsapp-float { width: 58px; height: 58px; font-size: 28px; bottom: 16px; right: 16px; }
+      .video-modal iframe { width: 95%; height: 220px; }
+      .section-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sticky Nav -->
+<nav class="navbar-salon">
+  <div class="logo">RANI'S GLAMOUR TOUCH</div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Transformations</a>
+    <a href="#estimator">Price Estimator</a>
+    <a href="#pricing">Offers</a>
+    <a href="#map">Location</a>
+    <a href="#contact" class="btn-book"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero" class="hero">
+  <div class="hero-content">
+    <h1>Unveil Your Iconic Beauty at <span style="color:#E2A76F;">Rani's Glamour Touch</span></h1>
+    <p class="sub" style="font-size:1.2rem; font-weight:400; margin:8px 0;">Chandannagar's Top-Rated 4.8★ Destination (99+ Reviews) for Hair, Skin & Bridal Perfection at Bagbazar, Sukhsanatantala</p>
+    <div class="rating-badge"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.8 ★ (99+ Reviews)</div>
+    <div style="margin:10px 0;">
+      <span class="badge-midnight"><i class="fas fa-trophy"></i> 4.8★ Premium</span>
+      <span class="badge-midnight"><i class="fas fa-spa"></i> Bridal & Party</span>
+      <span class="badge-midnight"><i class="fas fa-clock"></i> Opens 8:00 AM</span>
+    </div>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-rosegold"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+      <a href="tel:08276805854" class="btn-outline-rose"><i class="fas fa-phone-alt"></i> Call Now</a>
+    </div>
+    <div style="margin-top:12px; font-size:0.85rem; opacity:0.7;"><i class="fas fa-map-pin"></i> Bagbazar, Sukhsanatantala, Chandannagar</div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <h2 class="section-title">✦ Signature Services</h2>
+  <div class="grid-4">
+    <div class="card-highlight"><i class="fas fa-cut"></i><h3>Glamour Hair Studio</h3><p>Precision cuts, global coloring, keratin, smoothening & deep hair spa</p></div>
+    <div class="card-highlight"><i class="fas fa-spa"></i><h3>Advanced Aesthetic Skin Clinic</h3><p>HydraFacials, skin brightening, de-tan & anti-aging therapies</p></div>
+    <div class="card-highlight"><i class="fas fa-rings-wedding"></i><h3>Signature Bridal & Glamour Suite</h3><p>HD bridal makeup, engagement looks & party makeovers</p></div>
+    <div class="card-highlight"><i class="fas fa-hand-sparkles"></i><h3>Personal Beauty Grooming</h3><p>Threading, waxing, manicures, pedicures & custom nail art</p></div>
+  </div>
+</section>
+
+<!-- Price Estimator -->
+<section id="estimator">
+  <h2 class="section-title">✦ Price Estimator</h2>
+  <div class="estimator-container glass">
+    <h3 style="color:#E2A76F; font-family:'Playfair Display',serif; font-size:1.4rem;">Select Service Package</h3>
+    <select id="serviceSelect">
+      <option value="499">Haircut & Styling — ₹499</option>
+      <option value="799">Hair Spa & Conditioning — ₹799</option>
+      <option value="999">HydraFacial — ₹999</option>
+      <option value="1499">Keratin Treatment — ₹1,499</option>
+      <option value="2499">Bridal Makeup (Basic) — ₹2,499</option>
+      <option value="3999">Complete Bridal Package — ₹3,999</option>
+    </select>
+    <div class="price-display" id="priceDisplay">₹499</div>
+    <button class="btn-rosegold" style="width:100%; padding:16px; border-radius:60px; font-weight:600; letter-spacing:0.5px;" onclick="bookEstimator()"><i class="fab fa-whatsapp"></i> Book Selected Package</button>
+    <div id="estimatorSuccess" style="margin-top:12px; color:#E2A76F; font-weight:500;"></div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <h2 class="section-title">✦ Rani's Transformations & Glamour Vibe</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item neon-border"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&q=80" alt="bridal" /></div>
+    <div class="gallery-item neon-border"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&q=80" alt="hair" /></div>
+    <div class="gallery-item neon-border"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=400&q=80" alt="facial" /></div>
+    <div class="gallery-item neon-border"><img src="https://images.unsplash.com/photo-1519415383493-85fabb3144a1?w=400&q=80" alt="nails" /></div>
+    <div class="gallery-item" style="position:relative;" onclick="openVideo('https://www.youtube.com/embed/ScMzIvxBSi4?autoplay=1')">
+      <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&q=80" alt="video1" />
+      <div class="play-overlay"><i class="fas fa-play-circle"></i></div>
+    </div>
+    <div class="gallery-item" style="position:relative;" onclick="openVideo('https://www.youtube.com/embed/J8Jy8Dxx0dI?autoplay=1')">
+      <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400&q=80" alt="video2" />
+      <div class="play-overlay"><i class="fas fa-play-circle"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Modal -->
+<div id="videoModal" class="video-modal" onclick="closeVideo()">
+  <span class="close-modal">&times;</span>
+  <iframe id="videoIframe" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+</div>
+
+<!-- Special Offers -->
+<section id="pricing">
+  <h2 class="section-title">✦ Special Offers & Packages</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card"><h3>Glamour Starter Pack</h3><p style="font-size:2rem; font-weight:700;">₹499</p><p>Haircut + Basic Style</p><p>Threading + Waxing</p><button class="btn-rosegold" style="padding:10px 30px; border-radius:40px;">Book Now</button></div>
+    <div class="pricing-card popular"><span class="badge">✦ Most Popular</span><h3>Ultimate Hair & Skin Care</h3><p style="font-size:2rem; font-weight:700;">₹1,499</p><p>Hair Spa + HydraFacial</p><p>De-tan + conditioning</p><button class="btn-pink" style="padding:10px 30px; border-radius:40px;">Book Now</button></div>
+    <div class="pricing-card"><h3>Royal Bridal Special</h3><p style="font-size:2rem; font-weight:700;">₹3,999</p><p>HD Makeup + Draping</p><p>Hair + Skin prep</p><button class="btn-rosegold" style="padding:10px 30px; border-radius:40px;">Book Now</button></div>
+  </div>
+</section>
+
+<!-- WhatsApp Booking Form -->
+<section id="contact">
+  <h2 class="section-title">✦ Book Your Appointment</h2>
+  <div class="whatsapp-form glass">
+    <input type="text" id="formName" placeholder="Your Name" />
+    <input type="tel" id="formPhone" placeholder="Phone Number" />
+    <select id="formService">
+      <option>Hair Styling</option>
+      <option>Skin Care / Facial</option>
+      <option>Bridal Makeup</option>
+      <option>Keratin Treatment</option>
+      <option>Grooming Services</option>
+    </select>
+    <input type="text" id="formDateTime" placeholder="Preferred Date & Time (e.g., 25 Dec 3pm)" />
+    <button class="btn-rosegold" style="width:100%; padding:16px; border-radius:60px; font-weight:600; letter-spacing:0.5px;" onclick="sendWhatsApp()"><i class="fab fa-whatsapp"></i> Book via WhatsApp</button>
+    <div id="formSuccess" style="margin-top:12px; color:#E2A76F; font-weight:500;"></div>
+  </div>
+</section>
+
+<!-- Map -->
+<section id="map">
+  <h2 class="section-title">✦ Find Us · Bagbazar</h2>
+  <div class="map-container">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d235.42438436847123!2d88.385429!3d22.872559!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f8a3b6f7e3c8f1%3A0x4a8b6f2e7d5c3a2!2sBagbazar%2C%20Sukhsanatantala%2C%20Chandannagar%2C%20West%20Bengal%20712136!5e0!3m2!1sen!2sin!4v1680000000000" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div style="font-size:1.5rem; font-family:'Playfair Display',serif; color:#E2A76F;">Rani's Glamour Touch</div>
+  <p style="margin:6px 0;">Bagbazar, Sukhsanatantala, Chandannagar, WB 712136</p>
+  <p><i class="fas fa-phone"></i> 082768 05854 · <i class="fas fa-clock"></i> Opens Early 8:00 AM</p>
+  <div class="footer-social">
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+  </div>
+  <div style="margin-top:16px; font-size:0.7rem; opacity:0.5;">রানী'এস গ্ল্যামার টাচ · Chandannagar</div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/918276805854?text=Hi%20Rani's%20Glamour%20Touch%2C%20I%20want%20to%20book%20an%20appointment!" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  // Price Estimator
+  document.getElementById('serviceSelect').addEventListener('change', function() {
+    document.getElementById('priceDisplay').innerText = '₹' + this.value;
+  });
+
+  function bookEstimator() {
+    const price = document.getElementById('serviceSelect').value;
+    const service = document.getElementById('serviceSelect').options[document.getElementById('serviceSelect').selectedIndex].text;
+    const msg = `Hi Rani's Glamour Touch! I'm interested in the ${service} (₹${price}). Please book my appointment.`;
+    window.open(`https://wa.me/918276805854?text=${encodeURIComponent(msg)}`, '_blank');
+    document.getElementById('estimatorSuccess').innerHTML = '✓ Redirecting to WhatsApp...';
+    setTimeout(() => { document.getElementById('estimatorSuccess').innerHTML = ''; }, 4000);
+  }
+
+  // Video modal
+  function openVideo(url) {
+    document.getElementById('videoModal').classList.add('active');
+    document.getElementById('videoIframe').src = url;
+  }
+  function closeVideo() {
+    document.getElementById('videoModal').classList.remove('active');
+    document.getElementById('videoIframe').src = '';
+  }
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeVideo(); });
+
+  // WhatsApp booking form
+  function sendWhatsApp() {
+    const name = document.getElementById('formName').value.trim();
+    const phone = document.getElementById('formPhone').value.trim();
+    const service = document.getElementById('formService').value;
+    const dateTime = document.getElementById('formDateTime').value.trim();
+    if (!name || !phone) {
+      document.getElementById('formSuccess').innerText = 'Please fill name & phone.';
+      return;
+    }
+    let msg = `Hi Rani's Glamour Touch! I am ${name} (${phone}).`;
+    msg += ` I'd like to book ${service}.`;
+    if (dateTime) msg += ` Preferred time: ${dateTime}.`;
+    window.open(`https://wa.me/918276805854?text=${encodeURIComponent(msg)}`, '_blank');
+    document.getElementById('formSuccess').innerHTML = '✓ Request sent! We\'ll confirm your booking shortly.';
+    setTimeout(() => { document.getElementById('formSuccess').innerHTML = ''; }, 5000);
+  }
+</script>
+</body>
+</html>
